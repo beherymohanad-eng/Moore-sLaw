@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قانون مور | موقع من 5 صفحات</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --bg-card-alt: #1e293b;
+      --border-color: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-success: #34d399;
+      --accent-warning: #fbbf24;
+      --accent-danger: #f87171;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.8;
+      direction: rtl;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: none;
+      transition: 0.25s ease;
+      cursor: pointer;
+    }
+
+    a:hover {
+      color: var(--accent-secondary);
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #0b1120;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      padding: 0.48rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--bg-card-alt);
+      color: var(--accent-primary);
+    }
+
+    /* Main Container & Pages */
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      flex: 1;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2.6rem 2.1rem;
+      margin-bottom: 2.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 0.95rem;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.06rem;
+      max-width: 860px;
+    }
+
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.35rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-primary);
+    }
+
+    .card h2,
+    .card h3 {
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .card p,
+    .card li {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .card ul {
+      padding-right: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .card ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin: 2.2rem 0 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .badge-blue { background: rgba(56, 189, 248, 0.15); color: var(--accent-primary); }
+    .badge-purple { background: rgba(129, 140, 248, 0.15); color: var(--accent-secondary); }
+    .badge-green { background: rgba(52, 211, 153, 0.15); color: var(--accent-success); }
+    .badge-amber { background: rgba(251, 191, 36, 0.15); color: var(--accent-warning); }
+    .badge-red { background: rgba(248, 113, 113, 0.15); color: var(--accent-danger); }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      position: relative;
+      padding-right: 1.5rem;
+      border-right: 3px solid var(--border-color);
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      right: -1.95rem;
+      top: 1.5rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      border: 3px solid var(--bg-main);
+    }
+
+    /* Tables */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-color);
+      margin: 1.5rem 0;
+      background: var(--bg-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    th, td {
+      padding: 1rem 1.1rem;
+      text-align: right;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: var(--bg-card-alt);
+      color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Progress Bars */
+    .bar-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-secondary);
+      gap: 0.75rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      background: var(--bg-card-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .fill-blue { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .fill-purple { background: linear-gradient(90deg, #6366f1, #818cf8); }
+    .fill-green { background: linear-gradient(90deg, #059669, #34d399); }
+    .fill-amber { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .fill-red { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+    /* Callout & Formula */
+    .callout {
+      background: rgba(56, 189, 248, 0.08);
+      border-right: 4px solid var(--accent-primary);
+      padding: 1.25rem 1.5rem;
+      border-radius: 10px;
+      margin: 1.5rem 0;
+    }
+
+    .callout.warning {
+      background: rgba(248, 113, 113, 0.08);
+      border-right-color: var(--accent-danger);
+    }
+
+    .callout.success {
+      background: rgba(52, 211, 153, 0.08);
+      border-right-color: var(--accent-success);
+    }
+
+    .formula {
+      font-family: 'Courier New', monospace;
+      direction: ltr;
+      display: inline-block;
+      background: var(--bg-card-alt);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      color: var(--accent-warning);
+      font-weight: bold;
+      margin: 0.5rem 0;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #0b1120;
+      padding: 0.65rem 1.3rem;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      color: #0b1120;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .btn-outline:hover {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-primary);
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-card-alt);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 0.55rem 1.1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-primary);
+      color: #0b1120;
+      border-color: var(--accent-primary);
+    }
+
+    .page-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+
+    .site-footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 0.75rem;
+      }
+      .nav-links.open { display: flex; }
+      .nav-container { flex-wrap: wrap; }
+      .hero { padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav-container">
+      <a href="#evolution" class="brand" data-go="evolution">
+        <span class="brand-badge">M</span>
+        <span>قانون مور</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة">☰ الصفحات الخمس</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#evolution" data-go="evolution" class="active">1. تطور المعالجات</a></li>
+        <li><a href="#challenges" data-go="challenges">2. التحديات الفيزيائية</a></li>
+        <li><a href="#datacenters" data-go="datacenters">3. مراكز البيانات</a></li>
+        <li><a href="#comparison" data-go="comparison">4. مقارنة الخوادم</a></li>
+        <li><a href="#accelerators" data-go="accelerators">5. GPU و TPU</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== الصفحة 1: تطور المعالجات واستهلاك الطاقة ==================== -->
+    <section id="page-evolution" class="page-section active">
+      <div class="callout" style="margin-top: 0;">
+        <strong>عن موقع «قانون مور»:</strong> في عام 1965 توقع غوردون مور تضاعف عدد الترانزستورات في الرقائق كل عامين تقريباً، ما قاد ثورة الحوسبة الحديثة. يستعرض هذا الموقع عبر صفحاته الخمس تاريخ هذا التطور، تحدياته الفيزيائية، أثره على مراكز البيانات، تطور الخوادم، ودور المعالجات المتخصصة بعد تباطؤه.
+      </div>
+
+      <div class="hero">
+        <span class="hero-tag">الصفحة 1 من 5 • المراحل الرئيسة لتطور المعالجات والطاقة</span>
+        <h1>تطور المعالجات والحواسيب منذ الأربعينيات حتى اليوم واستهلاك الطاقة لكل عملية</h1>
+        <p>
+          مرّت الحوسبة بأربع مراحل تقنية كبرى؛ ومع كل انتقال من جيل إلى آخر لم يتضاعف الأداء وتصغر
+          الأحجام فحسب، بل هبطت <strong>الطاقة اللازمة لتنفيذ عملية حسابية واحدة</strong> بمعدلات أسية
+          (وفق ما يُعرف بـ <strong>قانون كومي</strong>)، قبل أن تتغير قواعد اللعبة في العقدين الأخيرين.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <article class="card timeline-item">
+          <span class="badge badge-red">المرحلة الأولى (الأربعينيات – منتصف الخمسينيات)</span>
+          <h2>1. الصمامات المفرغة (Vacuum Tubes)</h2>
+          <p>
+            اعتمدت الحواسيب الأولى مثل <strong>ENIAC (1945)</strong> على أنابيب زجاجية مفرغة تعمل كمفاتيح
+            إلكترونية. ضم ENIAC نحو 17,468 صماماً مفرغاً واحتل غرفة كاملة بوزن 30 طناً.
+          </p>
+          <ul>
+            <li><strong>ارتباط الجيل بالطاقة:</strong> يحتاج كل صمام إلى فتيلة تسخين متوهجة لإطلاق الإلكترونات، ما يسبب هدراً حرارياً وكهربائياً هائلاً حتى في وضع السكون.</li>
+            <li><strong>الطاقة لكل عملية حسابية:</strong> استهلك ENIAC قرابة <strong>150 كيلوواط</strong> لإجراء ~5,000 عملية جمع في الثانية، أي ما يعادل نحو <strong>30 جول لكل عملية حسابية</strong> (طاقة ضخمة جداً للعملية الواحدة).</li>
+          </ul>
+        </article>
+
+        <article class="card timeline-item">
+          <span class="badge badge-amber">المرحلة الثانية (منتصف الخمسينيات – الستينيات)</span>
+          <h2>2. الترانزستور المنفصل (Discrete Transistors)</h2>
+          <p>
+            أدى اختراع الترانزستور في مختبرات بيل (1947) إلى استبدال الصمامات الزجاجية الهشة بعناصر
+            صلبة من أشباه الموصلات (الجرمانيوم ثم السيليكون)، كما في حواسيب <strong>TRADIC</strong> و<strong>IBM 7090</strong>.
+          </p>
+          <ul>
+            <li><strong>ارتباط الجيل بالطاقة:</strong> الاستغناء التام عن فتائل التسخين والعمل بجهد كهربائي منخفض.</li>
+            <li><strong>الطاقة لكل عملية حسابية:</strong> هبطت الطاقة لكل عملية بمقدار آلاف المرات مقارنة بالصمامات لتصل إلى نطاق <strong>الملي جول والميكروجول</strong>، مع زيادة كبيرة في السرعة والاعتمادية.</li>
+          </ul>
+        </article>
+
+        <article class="card timeline-item">
+          <span class="badge badge-purple">المرحلة الثالثة (الستينيات – بداية السبعينيات)</span>
+          <h2>3. الدوائر المتكاملة (Integrated Circuits - ICs)</h2>
+          <p>
+            نجح جاك كيلبي وروبرت نويس في دمج عدة ترانزستورات ومكونات على شريحة سيليكون واحدة، وهو ما
+            تجسد في سلسلة <strong>IBM System/360</strong> وحاسوب توجيه مركبة أبولو (AGC).
+          </p>
+          <ul>
+            <li><strong>ارتباط الجيل بالطاقة:</strong> تقليص طول التوصيلات بين الترانزستورات داخل الرقاقة قلل السعة الكهربائية الطفيلية، فلم تعد الإشارات تحتاج لطاقة عالية لعبور أسلاك طويلة بين لوحات منفصلة.</li>
+            <li><strong>الطاقة لكل عملية حسابية:</strong> انخفضت الطاقة لكل عملية منطقية إلى نطاق <strong>النانوجول</strong>، وأمكن تشغيل حواسيب متطورة بقدرة عشرات إلى مئات الواط فقط.</li>
+          </ul>
+        </article>
+
+        <article class="card timeline-item">
+          <span class="badge badge-green">المرحلة الرابعة (1971 – اليوم)</span>
+          <h2>4. المعالجات الدقيقة (Microprocessors)</h2>
+          <p>
+            مع <strong>Intel 4004</strong> (2,300 ترانزستور بتقنية 10 ميكرومتر)، تجمعت وحدة المعالجة المركزية
+            على شريحة واحدة، وصولاً اليوم إلى رقائق <strong>3 و2 نانومتر</strong> التي تضم عشرات المليارات من الترانزستورات.
+          </p>
+          <ul>
+            <li><strong>تحجيم دينارد (1974–2006):</strong> مع تصغير الترانزستور كان الجهد الكهربائي ينخفض تناسبياً، فبقيت كثافة الطاقة ثابتة بينما هبطت الطاقة لكل عملية إلى نطاق <strong>البيكوجول والفيمتوجول</strong>.</li>
+            <li><strong>منذ 2006 حتى اليوم:</strong> بعد توقف هبوط الجهد، اعتمدت المعالجات الدقيقة على تعدد الأنوية والمسرّعات المتخصصة لمتابعة خفض الطاقة لكل عملية عبر التوازي.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h2 class="section-title">ملخص التغير في استهلاك الطاقة عبر الأجيال الأربعة</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>الجيل</th>
+              <th>الفترة الزمنية</th>
+              <th>أبرز الأمثلة</th>
+              <th>القدرة الكلية التقريبية</th>
+              <th>استهلاك الطاقة لكل عملية حسابية</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>الصمامات المفرغة</td>
+              <td>الأربعينيات – 1955</td>
+              <td>ENIAC</td>
+              <td>~150,000 واط</td>
+              <td>عشرات الجول (الأعلى استهلاكاً)</td>
+            </tr>
+            <tr>
+              <td>الترانزستورات</td>
+              <td>1955 – 1965</td>
+              <td>IBM 7090</td>
+              <td>~1,000 – 10,000 واط</td>
+              <td>ملي جول ← ميكروجول</td>
+            </tr>
+            <tr>
+              <td>الدوائر المتكاملة</td>
+              <td>1965 – 1971</td>
+              <td>Apollo AGC / IBM 360</td>
+              <td>~55 – 500 واط</td>
+              <td>نانوجول ← بيكوجول</td>
+            </tr>
+            <tr>
+              <td>المعالجات الدقيقة</td>
+              <td>1971 – اليوم</td>
+              <td>Intel 4004 ← معالجات 3nm</td>
+              <td>15 – 500 واط للمعالج</td>
+              <td>بيكوجول ← عشرات الفيمتوجول</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-pager">
+        <span>أنت الآن في: <strong>الصفحة 1 من 5</strong></span>
+        <a href="#challenges" class="btn" data-go="challenges">التالي: التحديات الفيزيائية ←</a>
+      </div>
+    </section>
+
+    <!-- ==================== الصفحة 2: التحديات الفيزيائية ==================== -->
+    <section id="page-challenges" class="page-section">
+      <div class="hero">
+        <span class="hero-tag">الصفحة 2 من 5 • تحليل التحديات الفيزيائية</span>
+        <h1>التحديات الفيزيائية التي تهدد استمرار قانون مور وكفاءة الطاقة</h1>
+        <p>
+          مع وصول أبعاد التصنيع إلى بضعة نانومترات (حيث تقاس طبقات العزل والقنوات بعدد محدود من الذرات)،
+          دخلت هندسة الرقائق في صدام مباشر مع قوانين الفيزياء الكمومية والحرارية. وفيما يلي تحليل لأهم
+          تحديين فيزيائيين وأثر كل منهما على استهلاك الطاقة.
+        </p>
+      </div>
+
+      <div class="callout">
+        <strong>المعادلة الفيزيائية لاستهلاك الطاقة في المعالج:</strong><br>
+        <span class="formula">P_total = P_dynamic (α · C · V² · f) + P_static (V · I_leakage)</span>
+        <p>
+          ينقسم الاستهلاك إلى طاقة <strong>ديناميكية</strong> أثناء تبديل حالة الترانزستور (تعتمد على مربع الجهد V والتردد f)، وطاقة <strong>ساكنة</strong> مهدرة بسبب تيارات التسرب حتى عندما يكون الترانزستور متوقفاً.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <span class="badge badge-purple">التحدي الأول</span>
+          <h2>1. تيارات التسرب (Leakage Currents)</h2>
+          <p>
+            يعمل الترانزستور كمفتاح إلكتروني دقيق؛ ولكن عند تقليص طول القناة إلى النانومترات الأحادية، يفقد
+            قدرته على منع مرور الإلكترونات تماماً في حالة الإغلاق (OFF) بسبب آليتين فيزيائيتين:
+          </p>
+          <ul>
+            <li>
+              <strong>تسرب ما دون العتبة (Subthreshold Leakage):</strong> لكي يقل الجهد التشغيلي، يضطر المهندسون لخفض جهد العتبة، مما يسمح للإلكترونات بالقفز حرارياً عبر القناة القصيرة جداً حتى عند إيقاف البوابة.
+            </li>
+            <li>
+              <strong>النفق الكمومي (Quantum Gate Tunneling):</strong> أصبح سمك طبقة الأكسيد العازلة للبوابة رقيقاً لدرجة بضع ذرات فقط، فتخترقه الإلكترونات عبر ظاهرة «النفق الكمومي» بدلاً من أن يصدها العازل.
+            </li>
+          </ul>
+          <div class="callout warning">
+            <strong>الأثر على استهلاك الطاقة:</strong> تقفز الطاقة الساكنة المهدرة (P_static) لتشكل نسبة ضخمة
+            قد تصل إلى <strong>30% – 50%</strong> من إجمالي طاقة الرقاقة؛ ما يعني استنزافاً مستمراً للطاقة
+            وتحويلها لحرارة دون إنجاز عمل حسابي حقيقي.
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-red">التحدي الثاني</span>
+          <h2>2. الحرارة وكثافة الطاقة (Thermal Wall)</h2>
+          <p>
+            توقف «تحجيم دينارد» عملياً منذ عام 2006 لأن خفض الجهد (V) بات يضاعف تيارات التسرب. وعند الاستمرار
+            في تكديس مليارات الترانزستورات في نفس المساحة دون خفض الجهد، ترتفع <strong>كثافة القدرة الحرارية</strong>
+            (واط لكل مليمتر مربع) بشكل حرج.
+          </p>
+          <ul>
+            <li>
+              <strong>نقاط السخونة المركزة (Hotspots):</strong> تركز مئات الواط في مساحة صغيرة يخلق كثافة حرارية تفوق قدرة التبريد الهوائي التقليدي على تشتيتها.
+            </li>
+            <li>
+              <strong>الحلقة الحرارية المغلقة (Thermal Runaway):</strong> ارتفاع حرارة السيليكون يزيد من تسرب الإلكترونات، وزيادة التسرب تولّد حرارة أعلى؛ فتتضاعف الطاقة المهدرة ذاتياً.
+            </li>
+          </ul>
+          <div class="callout warning">
+            <strong>الأثر على استهلاك الطاقة والأداء:</strong> فرض الجدار الحراري سقفاً لتردد المعالجات حول
+            4–5 غيغاهيرتز، وأجبر المصممين على ظاهرة <strong>السيليكون المظلم (Dark Silicon)</strong>—أي إطفاء
+            أجزاء من الرقاقة مؤقتاً لتفادي الاحتراق—مع استهلاك طاقة إضافية ضخمة في أنظمة التبريد السائل والميكانيكي.
+          </div>
+        </article>
+      </div>
+
+      <h2 class="section-title">النتيجة التحليلية: كيف غيرت هذه التحديات مسار الصناعة؟</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>أزمة التوصيلات البينية (Interconnect Wall)</h3>
+          <p>
+            مع ضيق الأسلاك النحاسية النانوية داخل الرقاقة، تزداد مقاومتها الكهربائية وسعتها الطفيلية؛ مما يجعل
+            <strong>نقل البيانات</strong> بين الذاكرة ووحدة الحساب يستهلك طاقة أكبر من العملية الحسابية نفسها.
+          </p>
+        </div>
+        <div class="card">
+          <h3>الحلول الهندسية للتخفيف من الأثر</h3>
+          <ul>
+            <li><strong>بنيات ثلاثية الأبعاد (FinFET و GAAFET):</strong> لإحكام السيطرة على القناة وتقليل التسرب.</li>
+            <li><strong>توصيل الطاقة من الخلف (Backside Power):</strong> لتقليل الفقد الكهربائي في التوصيلات.</li>
+            <li><strong>التحول إلى التخصص (GPUs / TPUs):</strong> لأن الرقاقة العامة لم تعد قادرة على مضاعفة الأداء بنفس ميزانية الطاقة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="page-pager">
+        <a href="#evolution" class="btn btn-outline" data-go="evolution">→ السابق: تطور المعالجات</a>
+        <a href="#datacenters" class="btn" data-go="datacenters">التالي: مراكز البيانات ←</a>
+      </div>
+    </section>
+
+    <!-- ==================== الصفحة 3: مراكز البيانات ==================== -->
+    <section id="page-datacenters" class="page-section">
+      <div class="hero">
+        <span class="hero-tag">الصفحة 3 من 5 • تقييم الطلب الرقمي ومراكز البيانات</span>
+        <h1>نمو الخدمات الرقمية وارتفاع الاستهلاك الكلي للطاقة في مراكز البيانات</h1>
+        <p>
+          رغم التحسن الهائل في كفاءة المعالج الواحد، شهدت السنوات الأخيرة انقلاباً واضحاً: فلم تعد تحسينات
+          العتاد قادرة على تعويض الانفجار الهائل في الطلب العالمي على الحوسبة، ما أدى إلى قفزة متسارعة في
+          الاستهلاك الكلي للكهرباء في مراكز البيانات (Data Centers).
+        </p>
+      </div>
+
+      <h2 class="section-title">تقييم المحركات الثلاثة لنمو الاستهلاك</h2>
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge badge-blue">1. الهواتف الذكية</span>
+          <h3>اتصال دائم على مدار الساعة</h3>
+          <p>
+            حولت مليارات الهواتف الذكية الاستخدام الرقمي إلى نشاط لحظي مستمر: بث الفيديو فائق الدقة،
+            النسخ الاحتياطي السحابي للصور، والملاحة الفورية. ورغم كفاءة بطارية الهاتف، فإن كل طلب يولّد
+            عبئاً حسابياً وتخزينياً متصلاً في الخوادم الخلفية.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-purple">2. الحوسبة السحابية</span>
+          <h3>مركزة الأعمال والبيانات</h3>
+          <p>
+            انتقلت الشركات من الخوادم المحلية إلى مراكز بيانات فائقة الضخامة (Hyperscale). وعلى الرغم من
+            تحسن معامل كفاءة الطاقة (PUE) إلى ~1.1–1.2، فإن سهولة الحجز السحابي شجعت على معالجة وتخزين
+            أحجام غير مسبوقة من البيانات بشكل متواصل.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-amber">3. الذكاء الاصطناعي</span>
+          <h3>المسرّع الأكبر لاستهلاك الكهرباء</h3>
+          <p>
+            يمثل الذكاء الاصطناعي التوليدي نقطة الانعطاف الأخطر؛ فتدريب النماذج العملاقة يستهلك طاقة هائلة
+            لأسابيع، بينما يستهلك كل طلب استدلال (Inference) لـ AI نحو <strong>3 إلى 10 أضعاف</strong> الطاقة
+            مقارنة ببحث ويب تقليدي، ما رفع كثافة الطاقة في الرف الواحد إلى عشرات الكيلوواط.
+          </p>
+        </article>
+      </div>
+
+      <h2 class="section-title">تطور الاستهلاك العالمي للكهرباء في مراكز البيانات (تقديرات وكالة الطاقة الدولية IEA)</h2>
+      <div class="card">
+        <div class="bar-group">
+          <div class="bar-header">
+            <span><strong>2022:</strong> ~340 تيراواط/ساعة (بداية موجة الذكاء الاصطناعي التوليدي)</span>
+            <span>340 TWh</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill fill-blue" style="width: 36%;"></div></div>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-header">
+            <span><strong>2024:</strong> ~415 تيراواط/ساعة (~1.5% من كهرباء العالم، حصة AI نحو 20%)</span>
+            <span>415 TWh</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill fill-purple" style="width: 44%;"></div></div>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-header">
+            <span><strong>2026 (تقديري):</strong> ~545 تيراواط/ساعة (نمو متسارع تقوده مراكز AI)</span>
+            <span>545 TWh</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill fill-amber" style="width: 58%;"></div></div>
+        </div>
+
+        <div class="bar-group">
+          <div class="bar-header">
+            <span><strong>2030 (توقعات IEA):</strong> ~945+ تيراواط/ساعة (أكثر من الضعف، وحصة AI تصل لـ ~46%)</span>
+            <span>945+ TWh</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill fill-red" style="width: 100%;"></div></div>
+        </div>
+      </div>
+
+      <div class="callout warning">
+        <strong>التقييم الختامي (مفارقة جيفونز):</strong> بين عامي 2010 و2019 حافظت مراكز البيانات على استهلاك
+        ثابت نسبياً (~200 TWh) بفضل التحول الافتراضي وكفاءة الرقائق. أما اليوم، فقد أدى تسارع السحابة والهواتف
+        والذكاء الاصطناعي إلى نمو الطلب على الكهرباء بنحو 12% سنوياً، ليصبح تأمين الطاقة والمياه للتبريد
+        أكبر قيد يواجه توسع البنية التحتية الرقمية عالمياً.
+      </div>
+
+      <div class="page-pager">
+        <a href="#challenges" class="btn btn-outline" data-go="challenges">→ السابق: التحديات الفيزيائية</a>
+        <a href="#comparison" class="btn" data-go="comparison">التالي: مقارنة الخوادم ←</a>
+      </div>
+    </section>
+
+    <!-- ==================== الصفحة 4: مقارنة الخوادم ==================== -->
+    <section id="page-comparison" class="page-section">
+      <div class="hero">
+        <span class="hero-tag">الصفحة 4 من 5 • مقارنة تقنية للخوادم</span>
+        <h1>مقارنة بين خوادم عام 2010 والخوادم الحديثة</h1>
+        <p>
+          تعكس المقارنة بين خادم مؤسسي من عام <strong>2010</strong> (مثل خوادم Intel Xeon X5670 ثنائية
+          المعالج) والخوادم الحديثة <strong>(2024–2026)</strong> التحول الجذري في الأداء والذاكرة والقدرة
+          الكهربائية، سواء في خوادم المعالجة المركزية (CPU) أو خوادم الذكاء الاصطناعي (AI GPU).
+        </p>
+      </div>
+
+      <div class="tab-buttons">
+        <button class="tab-btn active" data-server-mode="cpu">مقارنة مع خادم حديث (Dual CPU)</button>
+        <button class="tab-btn" data-server-mode="ai">مقارنة مع خادم ذكاء اصطناعي حديث (AI GPU)</button>
+      </div>
+
+      <div data-mode-panel="cpu">
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-amber">خادم عام 2010</span>
+            <h3>Dual Intel Xeon X5670 (32nm)</h3>
+            <ul>
+              <li><strong>الأنوية والخيوط:</strong> 12 نواة / 24 خيط معالجة إجمالاً (6 أنوية لكل معالج).</li>
+              <li><strong>الأداء (العمليات في الثانية):</strong> قرابة <strong>140 – 280 غيغافلوبس (GFLOPS)</strong> بدقة FP64.</li>
+              <li><strong>سعة وعرض نطاق الذاكرة:</strong> DDR3 (3 قنوات/معالج)، سعة نموذجية 48–288 GB، وعرض نطاق ~64 GB/s.</li>
+              <li><strong>استهلاك الطاقة:</strong> 95 واط TDP للمعالج؛ إجمالي الخادم ~<strong>250 – 350 واط</strong> تحت الحمل.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-green">خادم حديث (2024–2026)</span>
+            <h3>Dual AMD EPYC 9755/9965 أو Intel Xeon 6</h3>
+            <ul>
+              <li><strong>الأنوية والخيوط:</strong> 256 إلى 384 نواة / 512 إلى 768 خيطاً إجمالاً.</li>
+              <li><strong>الأداء (العمليات في الثانية):</strong> يتجاوز <strong>10 – 15 تيرافلوبس (TFLOPS)</strong> بدقة FP64 (قفزة ~40× إلى 50×!).</li>
+              <li><strong>سعة وعرض نطاق الذاكرة:</strong> DDR5 (12 قناة/معالج)، سعة تصل إلى 6–12 TB، وعرض نطاق يتعدى ~1,200 GB/s (~20×).</li>
+              <li><strong>استهلاك الطاقة:</strong> 450–500 واط TDP للمعالج؛ إجمالي الخادم ~<strong>1,000 – 1,400 واط</strong> تحت الحمل.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div data-mode-panel="ai" style="display: none;">
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-amber">خادم عام 2010</span>
+            <h3>خادم تقليدي (Dual Xeon 2010)</h3>
+            <ul>
+              <li><strong>المعالجة:</strong> يعتمد فقط على أنوية CPU عامة دون مسرّعات ذكاء اصطناعي.</li>
+              <li><strong>العمليات في الثانية:</strong> أقل من 0.3 تيرافلوبس (FP64).</li>
+              <li><strong>الذاكرة:</strong> بضع مئات من الغيغابايت DDR3 بسرعة محدودة.</li>
+              <li><strong>استهلاك الطاقة:</strong> ~300 واط للخادم الواحد بتبريد هوائي بسيط.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-red">خادم AI حديث (8× GPUs مثل H200 / Blackwell)</span>
+            <h3>خادم مسرّع للذكاء الاصطناعي</h3>
+            <ul>
+              <li><strong>المعالجة:</strong> معالجان مركزيان + 8 مسرعات متوازية متصلة بروابط فائقة السرعة.</li>
+              <li><strong>العمليات في الثانية:</strong> عشرات <strong>البيتافلوبس (PetaFLOPS)</strong> في حسابات AI (آلاف أضعاف خادم 2010).</li>
+              <li><strong>الذاكرة:</strong> أكثر من 1.1 – 1.5 TB ذاكرة HBM3e فائقة السرعة (عرض نطاق يتجاوز 30 TB/s) + تيرابايتات DDR5.</li>
+              <li><strong>استهلاك الطاقة:</strong> <strong>6,000 إلى 10,000+ واط</strong> للخادم الواحد (يتطلب تبريداً سائلاً مباشراً).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">جدول المقارنة المباشرة للأداء والذاكرة والطاقة</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th>خادم عام 2010 (Xeon 5600)</th>
+              <th>خادم حديث CPU (2024–2026)</th>
+              <th>خادم حديث AI GPU (2025–2026)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>عدد الأنوية</td>
+              <td>8 – 12 نواة</td>
+              <td>256 – 384 نواة</td>
+              <td>مئات أنوية CPU + عشرات آلاف أنوية Tensor</td>
+            </tr>
+            <tr>
+              <td>الأداء (عمليات/ثانية)</td>
+              <td>~0.15 – 0.28 TFLOPS (FP64)</td>
+              <td>~10 – 15+ TFLOPS (FP64)</td>
+              <td>30 – 80+ PFLOPS (حسابات AI)</td>
+            </tr>
+            <tr>
+              <td>سعة الذاكرة</td>
+              <td>48 – 288 GB (DDR3)</td>
+              <td>1 – 12 TB (DDR5)</td>
+              <td>1.1+ TB HBM3e + عدة TB DDR5</td>
+            </tr>
+            <tr>
+              <td>استهلاك الطاقة للخادم</td>
+              <td>~250 – 350 واط</td>
+              <td>~1,000 – 1,400 واط</td>
+              <td>~6,000 – 10,000+ واط</td>
+            </tr>
+            <tr>
+              <td>كفاءة الطاقة (أداء/واط)</td>
+              <td>الأساس المرجعي (1×)</td>
+              <td>تحسن بنحو ~10× إلى 15×</td>
+              <td>تحسن بآلاف المرات لمهام AI</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout success">
+        <strong>الخلاصة:</strong> ارتفع استهلاك الخادم الحديث للكهرباء بنحو 3 إلى 4 أضعاف في فئة المعالجات
+        المركزية (وحتى 30 ضعفاً في خوادم AI)، لكن القفزة في الأداء كانت أكبر بكثير (~45× في CPU وآلاف
+        الأضعاف في AI). وبالتالي يمكن لخادم حديث واحد استبدال رف كامل من خوادم 2010 بكفاءة طاقة أعلى بكثير.
+      </div>
+
+      <div class="page-pager">
+        <a href="#datacenters" class="btn btn-outline" data-go="datacenters">→ السابق: مراكز البيانات</a>
+        <a href="#accelerators" class="btn" data-go="accelerators">التالي: المعالجات المتخصصة GPU/TPU ←</a>
+      </div>
+    </section>
+
+    <!-- ==================== الصفحة 5: المعالجات المتخصصة GPU و TPU ==================== -->
+    <section id="page-accelerators" class="page-section">
+      <div class="hero">
+        <span class="hero-tag">الصفحة 5 من 5 • تقييم المعالجات المتخصصة وحدودها</span>
+        <h1>دور المعالجات المتخصصة (GPU / TPU) في تحسين كفاءة الطاقة وحدودها</h1>
+        <p>
+          مع تباطؤ قانون مور وانتهاء تحجيم دينارد، لم تعد المعالجات العامة (CPU) قادرة على تقديم مضاعفات
+          سريعة في الأداء ضمن ميزانية الطاقة نفسها. هنا برزت <strong>العمارة المتخصصة بالمجال (Domain-Specific Architecture)</strong>
+          عبر معالجات <strong>GPU</strong> و<strong>TPU</strong> لانتزاع قفزات جديدة في كفاءة الطاقة لكل عملية.
+        </p>
+      </div>
+
+      <h2 class="section-title">أولاً: كيف حسّنت GPU و TPU كفاءة استهلاك الطاقة في الخوادم؟</h2>
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge badge-blue">1. إزالة عبء التحكم التسلسلي</span>
+          <h3>تخصيص السيليكون للحساب</h3>
+          <p>
+            تُهدر المعالجات المركزية (CPU) جزءاً كبيراً من مساحتها وطاقتها في التنبؤ بالتفرعات، وإعادة ترتيب
+            التعليمات، والذاكرة المخبئية الضخمة لتسريع خيط واحد. أما معالجات <strong>GPU</strong> فتستبدل
+            ذلك بآلاف الأنوية المتوازية البسيطة، مما يوجّه معظم الطاقة للعمليات الرياضية الفعلية.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-purple">2. المصفوفات الانقباضية في TPU</span>
+          <h3>تقليل حركة البيانات (Systolic Arrays)</h3>
+          <p>
+            صُممت وحدات <strong>TPU</strong> من غوغل كرقائق مخصصة (ASIC) تعتمد على «المصفوفات الانقباضية»،
+            حيث تتدفق البيانات مباشرة بين آلاف وحدات الضرب والجمع دون الحاجة للرجوع المتكرر إلى الذاكرة
+            الرئيسية في كل خطوة؛ ما يخفض طاقة نقل البيانات ويمنحها كفاءة (أداء/واط) تتفوق بنحو 2–3× على
+            GPUs في أعباء المصفوفات الكثيفة.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-green">3. خفض الدقة العددية</span>
+          <h3>من FP64 إلى FP8 و FP4</h3>
+          <p>
+            لا تحتاج الشبكات العصبية لدقة 64-بت؛ لذا دعمت معالجات GPU وTPU الحديثة صيغاً منخفضة الدقة مثل
+            <strong>BF16 وFP8 وFP4</strong>. ولأن استهلاك طاقة دوائر الضرب يتناسب تقريباً مع مربع عدد البتات،
+            فقد أدى خفض الدقة إلى توفير هائل في الطاقة لكل عملية حسابية وتضاعف الإنتاجية.
+          </p>
+        </article>
+      </div>
+
+      <h2 class="section-title">مقارنة الكفاءة المعمارية: CPU مقابل GPU مقابل TPU</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>المعالج</th>
+              <th>الفلسفة المعمارية</th>
+              <th>نقطة القوة في كفاءة الطاقة</th>
+              <th>الاستخدام الأمثل في الخوادم</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CPU (معالج مركزي)</td>
+              <td>أنوية قليلة قوية، تحكم معقد وزمن استجابة منخفض</td>
+              <td>كفاءة عالية في المهام المتفرقة ونظام التشغيل</td>
+              <td>قواعد البيانات، إدارة الخادم، المنطق التسلسلي</td>
+            </tr>
+            <tr>
+              <td>GPU (معالج رسومي/متوازي)</td>
+              <td>آلاف الأنوية المتوازية + أنوية Tensor</td>
+              <td>أعلى بمرتبة أو مرتبتين (10×–50×) من CPU في الحساب المتوازي</td>
+              <td>تدريب واستدلال AI، المحاكاة العلمية، الرسوميات</td>
+            </tr>
+            <tr>
+              <td>TPU (وحدة معالجة التنسور)</td>
+              <td>شريحة ASIC بمصفوفات انقباضية لضرب المصفوفات</td>
+              <td>تصل إلى ~2×–3× أعلى أداء/واط من GPU في مهام المصفوفات الضخمة</td>
+              <td>تدريب وتشغيل نماذج التعلم العميق واسعة النطاق</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title">ثانياً: أبرز حدود المعالجات المتخصصة (GPU / TPU)</h2>
+      <div class="grid-2">
+        <article class="card">
+          <span class="badge badge-red">الحد الأول</span>
+          <h3>1. فقدان العمومية وقانون أمدال (Amdahl's Law)</h3>
+          <p>
+            لا تصلح هذه المسرّعات لتشغيل أنظمة التشغيل أو قواعد البيانات التقليدية أو الشيفرات ذات التفرعات
+            الشرطية المعقدة. فوفق «قانون أمدال»، إذا ظل 10% من البرنامج تسلسلياً على المعالج المركزي (CPU)،
+            فإن تسريع الـ 90% المتبقية على GPU أو TPU لن يحقق تسريعاً كلياً يتجاوز 10 أضعاف مهما بلغت قوة المسرّع.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-amber">الحد الثاني</span>
+          <h3>2. جدار الذاكرة وتكلفة نقل البيانات (Memory Wall)</h3>
+          <p>
+            تفوق سرعة الحساب في المسرّعات الحديثة سرعة تغذيتها بالبيانات. ولذلك تظل الوحدات الحسابية عاطلة
+            أحياناً في انتظار الذاكرة (لا سيما أثناء استدلال النماذج اللغوية)، مما يفرض الاعتماد على ذاكرة
+            <strong>HBM3e</strong> باهظة التكلفة ومحدودة السعة، والتي تستهلك بدورها طاقة كبيرة لنقل البيانات.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-purple">الحد الثالث</span>
+          <h3>3. الكفاءة الجزئية مقابل الانفجار الكلي للطاقة</h3>
+          <p>
+            تحسّن GPU وTPU «كفاءة العملية الواحدة»، لكن القدرة الحرارية للشريحة الواحدة ارتفعت إلى
+            <strong>700 – 1,200+ واط</strong> (وأكثر من 100 كيلوواط للرف الكامل). وهكذا لم ينخفض استهلاك
+            مراكز البيانات؛ بل تسبب التوسع في استخدامها بارتفاع حاد في الطلب على الكهرباء والتبريد السائل.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-blue">الحد الرابع</span>
+          <h3>4. تعقيد البرمجة والانغلاق البرمجي (Ecosystem Lock-in)</h3>
+          <p>
+            يتطلب استغلال كفاءة هذه المعالجات كتابة برمجيات متخصصة ومعقدة: فمعالجات NVIDIA تعتمد بشدة على
+            بيئة <strong>CUDA</strong>، بينما تتطلب وحدات TPU تكييف الشيفرة لمصرّف <strong>XLA</strong> وإطارات
+            مثل JAX وTensorFlow، مما يرفع تكلفة الانتقال البرمجي ويقيّد مرونة المطورين.
+          </p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <strong>التقييم الختامي الشامل:</strong> نجحت المعالجات المتخصصة (GPU/TPU) في إنقاذ مسار الحوسبة
+        وإطالة عمر التحسن في كفاءة الطاقة بعد تباطؤ قانون مور، لكنها قدمت حلاً <strong>متخصصاً لا عاماً</strong>؛
+        فهي مقيدة بجدار الذاكرة، وقانون أمدال، والتعقيد البرمجي، ولم تمنع ارتفاع الاستهلاك الكلي للطاقة
+        في الخوادم ومراكز البيانات بل زادت من متطلبات الطاقة والتبريد في الرفوف الحديثة.
+      </div>
+
+      <div class="page-pager">
+        <a href="#comparison" class="btn btn-outline" data-go="comparison">→ السابق: مقارنة الخوادم</a>
+        <a href="#evolution" class="btn" data-go="evolution">العودة إلى الصفحة 1 ⌂</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>موقع قانون مور التعليمي • 5 صفحات تغطي تطور المعالجات، التحديات الفيزيائية، مراكز البيانات، مقارنة الخوادم، و GPU/TPU</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const validPages = ['evolution', 'challenges', 'datacenters', 'comparison', 'accelerators'];
+      const navToggle = document.getElementById('navToggle');
+      const navLinksList = document.getElementById('navLinks');
+      const navAnchors = document.querySelectorAll('.nav-links a[data-go]');
+      const pages = document.querySelectorAll('.page-section');
+
+      function showPage(pageName, updateHash = true) {
+        const target = validPages.includes(pageName) ? pageName : 'evolution';
+
+        pages.forEach((sec) => {
+          sec.classList.toggle('active', sec.id === 'page-' + target);
+        });
+
+        navAnchors.forEach((a) => {
+          a.classList.toggle('active', a.getAttribute('data-go') === target);
+        });
+
+        if (updateHash && window.location.hash !== '#' + target) {
+          history.pushState(null, '', '#' + target);
+        }
+
+        navLinksList.classList.remove('open');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-go]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const page = el.getAttribute('data-go');
+          showPage(page);
+        });
+      });
+
+      window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.replace('#', '');
+        showPage(hash || 'evolution', false);
+      });
+
+      if (navToggle) {
+        navToggle.addEventListener('click', () => {
+          navLinksList.classList.toggle('open');
+        });
+      }
+
+      const modeButtons = document.querySelectorAll('[data-server-mode]');
+      const modePanels = document.querySelectorAll('[data-mode-panel]');
+
+      modeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetMode = btn.getAttribute('data-server-mode');
+          modeButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          modePanels.forEach((panel) => {
+            panel.style.display = panel.getAttribute('data-mode-panel') === targetMode ? 'block' : 'none';
+          });
+        });
+      });
+
+      const initialHash = window.location.hash.replace('#', '');
+      if (validPages.includes(initialHash)) {
+        showPage(initialHash, false);
+      }
+    });
+  </script>
+</body>
+</html>
